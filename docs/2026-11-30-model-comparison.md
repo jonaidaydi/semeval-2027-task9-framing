@@ -50,22 +50,23 @@ direkter Leistungsnachweis für 0,55. Der offizielle Dev-Score bestätigt 0,55.
 
 ## Reproduktion
 
-Vom Projektverzeichnis aus:
-
-```powershell
-.\.venv\Scripts\python.exe -m semeval_framing.feature_experiment --config configs/november-2026-en.json --baseline-split outputs/run-20261124T155722Z-742a9fb8/split.json --output outputs/feature-experiment-rerun
-
-outputs\.sbert-venv\Scripts\python.exe -m semeval_framing.sbert_experiment --config configs/november-2026-en.json --split outputs/run-20261124T155722Z-742a9fb8/split.json --output outputs/sbert-experiment-rerun
-
-outputs\.sbert-venv\Scripts\python.exe -m semeval_framing.sbert_blend --config configs/november-2026-en.json --split outputs/run-20261124T155722Z-742a9fb8/split.json --embeddings outputs/sbert-experiment-rerun/embeddings.npy --output outputs/sbert-blend-rerun
-
-outputs\.sbert-venv\Scripts\python.exe -m semeval_framing.sbert_blend --config configs/november-2026-en.json --finalize-only --model-cache outputs/sbert-experiment-rerun/model_cache --output outputs/sbert-blend-submission-rerun
-
-outputs\.sbert-venv\Scripts\python.exe -m semeval_framing.rethreshold_blend --config configs/november-2026-en.json --models outputs/sbert-blend-submission-rerun/models.joblib --model-cache outputs/sbert-experiment-rerun/model_cache --threshold 0.55 --output outputs/sbert-blend-055-submission-rerun
-```
+Die vollständigen **kopierbaren Befehle für einen frischen Klon** stehen im
+[Projekt-README](../README.md#5-aktuelles-modell-wort-tf-idf--sentence-bert):
+Branch `eval/december-development` holen, Daten einrichten, die Baseline für
+`outputs/latest-run.txt` ausführen und danach Sentence-BERT und das Blend-Modell
+starten. Der Split des ursprünglichen Experiments lag unter
+`outputs/run-20261124T155722Z-742a9fb8/split.json`; dieser Ergebnisordner
+ist lokal und nicht Teil des Git-Repositories. Seine Dokumente sind im
+`split.json` enthalten, sodass ein neu erzeugter Split bei abweichenden
+Paketversionen oder Daten zuerst verglichen werden sollte.
 
 Die getrennte SBERT-Umgebung nutzt Python 3.13 mit
 `sentence-transformers==6.3.0`, `transformers==5.24.1` und PyTorch 2.11.0 CPU.
+Der ursprüngliche SBERT-Lauf verwendete außerdem NumPy 2.4.4 und
+scikit-learn 1.9.0 aus der lokalen Systemumgebung. Die neue Installationsfolge
+im README erstellt eine isolierte Umgebung mit den Projekt-Abhängigkeiten;
+dadurch können neu berechnete Werte leicht von den hier dokumentierten
+historischen Messwerten abweichen.
 Das Modell liegt lokal im Cache des Experiments. Die Datensätze, Embeddings,
 Klassifikatoren und Dev-Vorhersagen sind nach Projektregel nicht versioniert.
 
