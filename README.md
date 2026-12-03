@@ -254,6 +254,8 @@ Die November-Baseline nutzt einen lokalen Holdout mit **222 Absätzen aus
 
 Der neueste Modellvergleich auf demselben lokalen Split und die offiziellen
 Development-Werte stehen in [docs/2026-11-30-model-comparison.md](docs/2026-11-30-model-comparison.md).
+Die [Dezember-Versuche mit einem `None`-Gate und Zeichen-TF-IDF](docs/2026-12-03-none-gate-and-three-way-blend.md)
+blieben auf diesem Holdout unter dem bisherigen Blend.
 Die bisher beste Codabench-Abgabe kombiniert Wort-TF-IDF und Sentence-BERT:
 **Micro-F1 0,3959, Macro-F1 0,3449, Platz 23** (Abgabe 685 vom 30.11.2026).
 Die offiziellen Development-Werte stammen aus anderen Absätzen als der lokale
