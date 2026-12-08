@@ -1,23 +1,31 @@
 # SemEval 2027 Task 9
 
 Englische Absatzklassifikation für Subtask 1 mit 14 Frames. Die reproduzierbare
-TF-IDF-Baseline und der aktuelle Vergleich mit eingefrorenen Sentence-BERT-
-Embeddings liegen auf **`eval/december-development`**. Ein Absatz kann mehrere
-Frames oder keinen Frame erhalten. Das bisher beste Development-Modell kombiniert
-25 % Wort-TF-IDF mit 75 % Sentence-BERT; seine [Ergebnisse](docs/2026-11-30-model-comparison.md)
-sind dokumentiert.
+TF-IDF-Baseline und die neuen Versuche mit Qwen-Embeddings, DeBERTa, einzelnen
+Frame-Klassifikatoren und Meta-Klassifikation liegen auf **`exp/robust-meta-december`**.
+Ein Absatz kann mehrere Frames oder keinen Frame erhalten. Der
+[Vergleich vom 8. Dezember](docs/2026-12-08-robust-frame-classification.md)
+trennt gruppierte Kreuzvalidierung, historischen Holdout und Codabench.
+
+**Offizieller Stand vom 8. Dezember 2026, 17:04 Uhr Europe/Berlin:**
+Qwen-4B + logistische Regression erreicht mit Abgabe **1312** **Micro-F1 0,4155,
+Macro-F1 0,3806 und Platz 31 von 60**. Die auf Nutzeranweisung eingereichte
+Zwischenabgabe verbessert den vorherigen Stand **0,4083 / 0,3528, Platz 35**.
+Der anschließende Vergleich mit eingefrorenen NLI-Merkmalen lieferte keinen
+zusätzlichen Gewinn. Rang und Werte beziehen sich auf den genannten Abrufzeitpunkt.
 
 ## Installieren und einrichten
 
 Voraussetzungen: **Git und Python 3.13** (Referenz: **3.13.13**).
-Eine CPU reicht aus. Die Installation benötigt Internetzugang für die Python-Pakete.
+Für die Baseline reicht eine CPU. Der dokumentierte DeBERTa-Versuch verwendet
+eine NVIDIA-GPU mit CUDA. Die Installation benötigt Internetzugang für die Python-Pakete.
 
 ### 1. Repository holen
 
 In PowerShell (Windows) oder Terminal (macOS) jeden Befehl einzeln ausführen:
 
 ```bash
-git clone --branch eval/december-development https://github.com/jonaidaydi/semeval-2027-task9-framing.git
+git clone --branch exp/robust-meta-december https://github.com/jonaidaydi/semeval-2027-task9-framing.git
 cd semeval-2027-task9-framing
 ```
 
@@ -25,8 +33,8 @@ Bereits geklont? Im vorhandenen Projektordner aktualisieren:
 
 ```bash
 git fetch origin
-git switch eval/december-development
-git pull --ff-only origin eval/december-development
+git switch exp/robust-meta-december
+git pull --ff-only origin exp/robust-meta-december
 ```
 
 **Alle folgenden Befehle im Ordner `semeval-2027-task9-framing` ausführen.**
@@ -108,7 +116,29 @@ prüfen. Das Projekt richtet trotzdem seine eigene `.venv` ein und verwendet sie
 Die `.cmd`-Datei ist nur für Windows. Die erzeugte `visualisierung/index.html`
 lässt sich auf beiden Systemen auch per Doppelklick im Browser öffnen.
 
-### 5. Aktuelles Modell: Wort-TF-IDF + Sentence-BERT
+### 5. Dezember-Experimente: Qwen, DeBERTa, NLI und Kombination
+
+Nach der Baseline-Einrichtung folgen die kopierbaren Befehle unter
+[Dezember-Experiment reproduzieren](docs/2026-12-08-robust-frame-classification.md#reproduktion-powershell).
+Sie erzeugen lokale Qwen-Vektoren mit Ollama, prüfen drei äußere und drei innere
+Dokument-Folds, wählen Schwellen pro Frame und erstellen eine Development-ZIP.
+Auf dem Referenzrechner wurde `qwen3-embedding:4b` mit einer RTX 4060 (8 GB) genutzt.
+Die Klassifikatoren selbst laufen auf der CPU. Ollama muss separat installiert
+und gestartet sein; die Python-Einrichtung installiert Ollama nicht.
+
+Die neue lokale CV verbessert Micro und Macro gegenüber dem alten Verfahren.
+Auf dem historischen Holdout ist das Ergebnis gemischt; die vollständigen Zahlen
+und Grenzen stehen im verlinkten Bericht. Die Zwischenabgabe 1312 wurde anhand
+der lokalen CV vor ihrer Codabench-Bewertung ausgewählt. Der zusätzliche DeBERTa-Versuch
+trainiert den Transformer direkt für 14 Frame-Ausgaben. Die Hybrid-Variante
+verwendet Qwen bei unsicheren einzelnen Frame-Entscheidungen; beide Abläufe
+werden ebenfalls im Bericht beschrieben. Das separate Modul `nli_features`
+erzeugt eingefrorene Absatz–Frame-Merkmale aus einem bereits auf NLI trainierten
+Modell. `nli_fusion_experiment` vergleicht diese mit Qwen und Wort-TF-IDF. Die
+vollständige zweite Runde war schwächer und wählte abschließend erneut denselben
+Qwen-LR-Endpunkt; eine identische ZIP wurde nicht nochmals hochgeladen.
+
+### 6. Bisheriges Vergleichsmodell: Wort-TF-IDF + Sentence-BERT
 
 Zuerst **Schritte 1 bis 3 (Windows) bzw. 1, 2 und 4 (macOS)** ausführen.
 `trainieren` erzeugt den dokumentweise getrennten Split in `outputs/latest-run.txt`.
@@ -179,7 +209,7 @@ Alle übrigen Inhalte sowie TSV-/TXT-Vorhersagen werden weiterhin bytegenau gepr
 öffnet sie im Browser. Damit werden auch Änderungen am Layout übernommen.
 Die Seite funktioniert anschließend offline, mit Hell-/Dunkelmodus,
 vier Beispielen, Wortbeiträgen und einer Micro-/Macro-F1-Tabelle.
-Die Transformer-Ansicht ist ein Schema. Für den aktuellen Modellvergleich wurde
+Die Transformer-Ansicht ist ein Schema. Für den November-Modellvergleich wurde
 ein vortrainierter Sentence-BERT-Encoder verwendet, aber nicht feintrainiert.
 
 Tests später ohne erneute Installation ausführen:
@@ -252,15 +282,21 @@ Die November-Baseline nutzt einen lokalen Holdout mit **222 Absätzen aus
 | TF-IDF, Hauptdaten, gewichtet und abgestimmt | 0,3303 | 0,2409 |
 | TF-IDF, mit Zusatzdaten, gewichtet und abgestimmt | **0,3410** | **0,2632** |
 
-Der neueste Modellvergleich auf demselben lokalen Split und die offiziellen
+Der frühere Modellvergleich auf demselben lokalen Split und die damaligen
 Development-Werte stehen in [docs/2026-11-30-model-comparison.md](docs/2026-11-30-model-comparison.md).
 Die [Dezember-Versuche mit einem `None`-Gate und Zeichen-TF-IDF](docs/2026-12-03-none-gate-and-three-way-blend.md)
 blieben auf diesem Holdout unter dem bisherigen Blend.
-Die bisher beste Codabench-Abgabe kombiniert Wort-TF-IDF und Sentence-BERT:
-**Micro-F1 0,3959, Macro-F1 0,3449, Platz 23** (Abgabe 685 vom 30.11.2026).
+Abgabe 685 erreichte **Micro-F1 0,3959, Macro-F1 0,3449, damals Platz 23**
+(30.11.2026). Vor dem neuen Versuch am 8. Dezember lag Abgabe 837 bei
+**0,4083 / 0,3528, Platz 35**. Für deren genaue Modellkonfiguration fehlt lokal
+der zugehörige Quellcode. Die neue Qwen-LR-Abgabe **1312** erreichte am
+8. Dezember 2026 **0,4155 / 0,3806, Platz 31 von 60** (Rangliste um 17:04 Uhr
+Europe/Berlin). Aktuelle Ergebnisse und Reproduktionsbefehle stehen im
+[Dezember-Bericht](docs/2026-12-08-robust-frame-classification.md).
 Die offiziellen Development-Werte stammen aus anderen Absätzen als der lokale
-Holdout; bei der eingereichten Kombination wurde zudem die Schwelle 0,55 statt
-der lokal ausgewählten 0,525 verwendet.
+Holdout. Bei der älteren Wort-/Sentence-BERT-Abgabe wurde zudem die Schwelle
+0,55 statt der lokal ausgewählten 0,525 verwendet. Qwen-LR verwendet die im
+Dezember-Bericht festgehaltenen eigenen Schwellen je Frame.
 
 - [Daten, Auswertung und Grenzen](docs/experiment.md)
 - [Referenzwerte und Prüfsummen](results/reference.json)
@@ -275,6 +311,17 @@ der lokal ausgewählten 0,525 verwendet.
 - `src/semeval_framing/sbert_experiment.py`: eingefrorene Sentence-BERT-Vektoren und lokaler Vergleich.
 - `src/semeval_framing/sbert_blend.py`: Kombination von Wort-TF-IDF und Sentence-BERT.
 - `src/semeval_framing/rethreshold_blend.py`: Development-ZIP mit festgelegter Schwelle.
+- `src/semeval_framing/ollama_embeddings.py`: lokale Qwen-Vektoren mit Schlüssel- und Textprüfung.
+- `src/semeval_framing/embedding_experiment.py`: verschachtelte CV, Frame-Schwellen und finale Abgabe.
+- `src/semeval_framing/meta_experiment.py`: getrennt trainierte Basismodelle und Meta-Klassifikation.
+- `src/semeval_framing/deberta_experiment.py`: DeBERTa-Fine-Tuning mit gruppierter Schwellenwahl.
+- `src/semeval_framing/hybrid_experiment.py`: DeBERTa-/Qwen-Vergleich mit Unsicherheitsgate.
+- `src/semeval_framing/transformer_finalize.py`: gespeicherte Transformer-Auswahl auf Holdout oder Development anwenden.
+- `src/semeval_framing/fusion_experiment.py`: kontrollierter Qwen/MiniLM-Mischversuch.
+- `src/semeval_framing/nli_features.py`: eingefrorene NLI-Logits und Rohmargen für 14 feste Frame-Hypothesen, ohne Goldlabelnutzung.
+- `src/semeval_framing/nli_fusion_experiment.py`: verschachtelter Vergleich von Qwen, Wort-TF-IDF und NLI-Merkmalen.
+- `configs/frame-hypotheses-en.json`: vor der zweiten Auswertung festgelegte Hypothesen und Quellen.
+- `src/semeval_framing/paired_bootstrap.py`: gepaarter Vergleich ganzer Dokumentgruppen.
 - `src/semeval_framing/feature_experiment.py`, `char_sweep.py`, `blend_experiment.py`,
   `svm_experiment.py`, `threshold_experiment.py`: weitere dokumentierte Versuche.
 - `scripts/`: automatische Dateneinrichtung, Trainingsstart und HTML-Export.
