@@ -1,56 +1,19 @@
-# Datenablage
+# Codabench-Downloads
 
-In Git werden **keine offiziellen Task-Daten** gespeichert. Lade die Daten über
-den für das Team freigegebenen Codabench-Zugang herunter und entpacke sie lokal
-unter `data/raw/`.
+Für die aktuellen Modellversuche zuerst den Branch **`exp/robust-meta-december`**
+holen. Die kopierbaren Befehle für einen neuen oder vorhandenen Klon stehen im
+[Projekt-README](../README.md#1-repository-holen). Alle folgenden Befehle werden
+im Projektordner ausgeführt, nicht in diesem `data`-Ordner.
 
-## Benötigte Trainingsdaten
+Die Downloads **full-data_2026_11_16** und **starting-kit-v2** hier ablegen.
+ZIP-Dateien nicht umbenennen oder manuell entpacken. Bereits entpackte Ordner
+werden ebenfalls erkannt, auch mit zusaetzlichen Unterordnern.
 
-Für die erste Subtask-1-Baseline verwenden wir:
+Der Full-Data-Download kann `data-fourth-batch-russian-2026_11_1.zip` heissen.
+Er enthaelt auch die englischen Daten. Das Projekt verwendet ausschliesslich Englisch.
 
-1. den ersten offiziellen Trainings-Release;
-2. den zweiten Trainings-Batch vom Oktober;
-3. zunächst nur die englischen SemEval-2027-Beispiele;
-4. ältere SemEval-2023-Beispiele erst in einem getrennten
-   Auxiliary-Data-Experiment.
+Danach im Projektordner `projekt.py einrichten` mit Python 3.13 starten.
+Die vollständigen Windows- und macOS-Befehle für Installation, Baseline und
+TF-IDF/Sentence-BERT und das neue Qwen-Experiment stehen im [Projekt-README](../README.md).
 
-Empfohlene lokale Struktur:
-
-```text
-data/raw/
-├── initial-training-data/
-└── training-second-batch-oct/
-    ├── BG/
-    ├── EN/
-    └── PT/
-```
-
-Für Subtask 1 wird jeweils die Datei
-`subtask-1-annotations-with-paragraphs.txt` eingelesen. Die dazugehörigen
-Rohdokumente bleiben daneben in der vom Veranstalter vorgegebenen Struktur.
-
-## Kein-Frame-Markierungen
-
-Die Releases verwenden nicht überall dieselbe Darstellung für negative
-Beispiele. Der Projekt-Loader normalisiert folgende Varianten auf eine leere
-Labelmenge:
-
-- leeres Labelfeld;
-- `-`;
-- `No framing`;
-- `None`.
-
-Diese Beispiele dürfen nicht verworfen werden, weil die offizielle Auswertung
-„kein Frame“ als relevante Klasse berücksichtigt.
-
-## Verboten im Repository
-
-- Artikeltexte und Bilder;
-- Gold-Annotationen;
-- Development- und Testdaten;
-- ZIP-Archive der Veranstalter;
-- lokale Datenkopien in beliebigen Unterordnern.
-
-Die `.gitignore` schützt die vorgesehenen Verzeichnisse. Vor jedem Push trotzdem
-immer `git status` kontrollieren.
-
+Downloads und automatisch eingerichtete Daten bleiben lokal und werden von Git ignoriert.

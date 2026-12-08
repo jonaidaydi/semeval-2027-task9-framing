@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "description": "Fixed English NLI hypotheses, authored before round-two evaluation. Each frame is assessed independently; None is derived only after classification.",
+  "taxonomy_source": "https://propaganda.math.unipd.it/semeval2027task9/data/framing-labels.txt",
+  "definition_reference": "https://aclanthology.org/2024.acl-srw.21.pdf#page=12",
+  "definition_note": "Short original paraphrases informed by the frame codebook in Table 5. Public Sentiment is mapped to the task label Public_opinion.",
+  "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "hypotheses": [
+    {"label": "Economic", "hypothesis": "This passage emphasizes financial costs, economic benefits, or market consequences."},
+    {"label": "Capacity_and_resources", "hypothesis": "This passage emphasizes whether sufficient resources, personnel, or time are available."},
+    {"label": "Morality", "hypothesis": "This passage judges the issue through ethical duties or religious beliefs."},
+    {"label": "Fairness_and_equality", "hypothesis": "This passage emphasizes unequal treatment, discrimination, or fair distribution."},
+    {"label": "Legality_Constitutionality_and_jurisprudence", "hypothesis": "This passage emphasizes legal rights, constitutional rules, or judicial proceedings."},
+    {"label": "Policy_prescription_and_evaluation", "hypothesis": "This passage proposes a policy or assesses whether a policy works."},
+    {"label": "Crime_and_punishment", "hypothesis": "This passage emphasizes wrongdoing, enforcement, or penalties for violations."},
+    {"label": "Security_and_defense", "hypothesis": "This passage emphasizes threats and measures to protect people or nations."},
+    {"label": "Health_and_safety", "hypothesis": "This passage emphasizes illness, healthcare, or risks to physical wellbeing."},
+    {"label": "Quality_of_life", "hypothesis": "This passage emphasizes effects on everyday living conditions or personal happiness."},
+    {"label": "Cultural_identity", "hypothesis": "This passage emphasizes cultural belonging, traditions, or shared social values."},
+    {"label": "Public_opinion", "hypothesis": "This passage emphasizes collective attitudes, public approval, or popular opposition."},
+    {"label": "Political", "hypothesis": "This passage emphasizes electoral competition, political actors, or struggles for power."},
+    {"label": "External_regulation_and_reputation", "hypothesis": "This passage emphasizes international relationships, intergovernmental agreements, or reputation abroad."}
+  ]
+}
