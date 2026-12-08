@@ -73,6 +73,14 @@ zu rechtfertigen. Die 64 Absätze und der zuvor verwendete Fold sind keine
 neue unabhängige Testmenge. Prompt und Einzelvorhersagen liegen nur lokal in
 `outputs/llm_prompt_pilot.py` und `outputs/llm-prompt-pilot-20261208.json`.
 
+Eine zweite Prompt-Variante erhielt je Absatz drei per Qwen-Embedding
+ausgewählte Goldbeispiele aus anderen Trainingsdokumentgruppen. Auf denselben
+64 Absätzen ergab sie **0,3774 Micro-F1 / 0,2830 Macro-F1**. Das ist kein
+Gewinn gegenüber dem Prompt ohne Beispiele und bleibt unter der bestehenden
+Pipeline bei Macro-F1. Auch diese Variante wurde gestoppt; ihre
+Einzelvorhersagen liegen nur lokal in
+`outputs/llm-nearest3-pilot-20261208.json`.
+
 ## Reproduktion
 
 Der Code liegt in
