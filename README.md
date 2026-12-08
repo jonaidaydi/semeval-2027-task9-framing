@@ -298,6 +298,11 @@ Holdout. Bei der älteren Wort-/Sentence-BERT-Abgabe wurde zudem die Schwelle
 0,55 statt der lokal ausgewählten 0,525 verwendet. Qwen-LR verwendet die im
 Dezember-Bericht festgehaltenen eigenen Schwellen je Frame.
 
+Ein [Label-Text-Pilot mit trainiertem NLI-Modell](docs/2026-12-08-label-text-pilot.md)
+erreichte auf einem festen Dokument-Fold 0,3260 Micro-F1 gegenüber 0,3732
+der vorhandenen Qwen-Referenz. Er erfüllte die vorab gesetzte
+Fortsetzungsgrenze nicht und wurde nicht bei Codabench eingereicht.
+
 - [Daten, Auswertung und Grenzen](docs/experiment.md)
 - [Referenzwerte und Prüfsummen](results/reference.json)
 - [Team-Workflow](docs/WORKFLOW.md)
@@ -320,6 +325,7 @@ Dezember-Bericht festgehaltenen eigenen Schwellen je Frame.
 - `src/semeval_framing/fusion_experiment.py`: kontrollierter Qwen/MiniLM-Mischversuch.
 - `src/semeval_framing/nli_features.py`: eingefrorene NLI-Logits und Rohmargen für 14 feste Frame-Hypothesen, ohne Goldlabelnutzung.
 - `src/semeval_framing/nli_fusion_experiment.py`: verschachtelter Vergleich von Qwen, Wort-TF-IDF und NLI-Merkmalen.
+- `src/semeval_framing/label_text_experiment.py`: trainierter Ja/Nein-Klassifikator für Absatz–Frame-Beschreibungs-Paare mit getrenntem Gruppen-Fold.
 - `configs/frame-hypotheses-en.json`: vor der zweiten Auswertung festgelegte Hypothesen und Quellen.
 - `src/semeval_framing/paired_bootstrap.py`: gepaarter Vergleich ganzer Dokumentgruppen.
 - `src/semeval_framing/feature_experiment.py`, `char_sweep.py`, `blend_experiment.py`,
