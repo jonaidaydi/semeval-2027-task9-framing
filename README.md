@@ -303,6 +303,11 @@ erreichte auf einem festen Dokument-Fold 0,3260 Micro-F1 gegenüber 0,3732
 der vorhandenen Qwen-Referenz. Er erfüllte die vorab gesetzte
 Fortsetzungsgrenze nicht und wurde nicht bei Codabench eingereicht.
 
+Ein [unabhängiger Claude-Code-Audit mit lokalen Gegenprüfungen](docs/2026-12-08-claude-audit.md)
+testete einen `None`-Margin-Decoder und Dokumentkontext. Beide Ansätze
+verfehlten ihre vorab gesetzten Stop-Grenzen; daraus entstand keine neue
+Codabench-Abgabe.
+
 - [Daten, Auswertung und Grenzen](docs/experiment.md)
 - [Referenzwerte und Prüfsummen](results/reference.json)
 - [Team-Workflow](docs/WORKFLOW.md)
